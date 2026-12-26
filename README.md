@@ -60,8 +60,8 @@ flowchart LR
 ### Lancer l'infrastructure
 
 ```bash
-# 1. Créer le fichier de configuration local et y choisir un mot de passe SQL Server
-cp .env.example .env
+# 1. Créer un fichier .env à la racine avec un mot de passe SQL Server fort
+echo "MSSQL_SA_PASSWORD=VotreMotDePasse" > .env
 
 # 2. Démarrer Kafka, Kafka UI et SQL Server
 docker compose -f docker-compose.infra.yml up -d

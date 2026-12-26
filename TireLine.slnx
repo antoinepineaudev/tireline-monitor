@@ -1,5 +1,13 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/TireLine.Contracts/TireLine.Contracts.csproj" />
+    <Project Path="src/TireLine.EdgeConnector/TireLine.EdgeConnector.csproj" />
+    <Project Path="src/TireLine.Maintenance/TireLine.Maintenance.csproj" />
+    <Project Path="src/TireLine.PlcSimulator/TireLine.PlcSimulator.csproj" />
+    <Project Path="src/TireLine.Production/TireLine.Production.csproj" />
+    <Project Path="src/TireLine.Traceability/TireLine.Traceability.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TireLine.Tests/TireLine.Tests.csproj" />
   </Folder>
 </Solution>
