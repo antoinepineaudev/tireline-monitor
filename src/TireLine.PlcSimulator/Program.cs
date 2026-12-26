@@ -1,7 +1,17 @@
 using TireLine.PlcSimulator;
+using TireLine.PlcSimulator.OpcUa;
 
 var builder = Host.CreateApplicationBuilder(args);
-builder.Services.AddHostedService<Worker>();
 
-var host = builder.Build();
-host.Run();
+// Affiche les adresses et chemins dans les logs OPC UA (masqués par défaut).
+builder.Logging.EnableOpcUaRedaction();
+
+builder.Services.Configure<SimulatorOptions>(
+    builder.Configuration.GetSection(SimulatorOptions.SectionName));
+
+builder.Services
+    .AddOpcUa()
+    .AddServer(builder.Configuration)
+    .AddNodeManager<PressNodeManagerFactory>();
+
+await builder.Build().RunAsync();
