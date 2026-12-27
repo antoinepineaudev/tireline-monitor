@@ -33,11 +33,11 @@ flowchart LR
 ## Stack technique
 
 - **Back-end** : C# / .NET 10 (Worker Services, ASP.NET Core Web API), Entity Framework Core
-- **Messagerie** : Apache Kafka (mode KRaft)
+- **Messagerie** : (prévu)Apache Kafka (mode KRaft)
 - **Industriel** : OPC UA
 - **Base de données** : SQL Server
-- **Front-end** : Angular, SignalR
-- **Infrastructure** : Docker, Kubernetes (k3s), Ansible
+- **Front-end** : (prévu)Angular, SignalR
+- **Infrastructure** : (prévu)Docker, Kubernetes (k3s), Ansible
 - **Qualité** : xUnit, GitHub Actions
 
 ## Feuille de route
@@ -68,6 +68,9 @@ docker compose -f docker-compose.infra.yml up -d
 
 # 3. Compiler la solution
 dotnet build
+
+# 4. Lancer le simulateur
+dotnet run --project src/TireLine.PlcSimulator
 ```
 
 Kafka UI est ensuite disponible sur http://localhost:8080.
