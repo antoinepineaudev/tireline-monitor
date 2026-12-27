@@ -43,7 +43,7 @@ flowchart LR
 ## Feuille de route
 
 - [x] **Socle** : solution .NET, Kafka, Kafka UI et SQL Server dans Docker
-- [ ] **Simulateur d'automates** : presses virtuelles en OPC UA
+- [x] **Simulateur d'automates** : presses virtuelles en OPC UA
 - [ ] **Connecteur edge** : OPC UA vers Kafka
 - [ ] **Microservices** : production, traçabilité, maintenance
 - [ ] **Front Angular** : dashboard temps réel
