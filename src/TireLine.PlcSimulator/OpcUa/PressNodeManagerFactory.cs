@@ -1,11 +1,11 @@
-using Microsoft.Extensions.Options;
 using Opc.Ua;
 using Opc.Ua.Server;
+using TireLine.PlcSimulator.Presses;
 
 namespace TireLine.PlcSimulator.OpcUa;
 
 /// <summary>Crée le <see cref="PressNodeManager"/> au démarrage du serveur OPC UA.</summary>
-internal sealed class PressNodeManagerFactory(IOptions<SimulatorOptions> options) : IAsyncNodeManagerFactory
+internal sealed class PressNodeManagerFactory(CuringWorkshop workshop) : IAsyncNodeManagerFactory
 {
     public ArrayOf<string> NamespacesUris => [PressNodeManager.NamespaceUri];
 
@@ -14,8 +14,7 @@ internal sealed class PressNodeManagerFactory(IOptions<SimulatorOptions> options
         ApplicationConfiguration configuration,
         CancellationToken cancellationToken = default)
     {
-        IAsyncNodeManager nodeManager =
-            new PressNodeManager(server, configuration, options.Value.PressCount);
+        IAsyncNodeManager nodeManager = new PressNodeManager(server, configuration, workshop);
 
         return ValueTask.FromResult(nodeManager);
     }

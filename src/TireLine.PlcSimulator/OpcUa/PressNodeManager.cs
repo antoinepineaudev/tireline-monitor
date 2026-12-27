@@ -9,12 +9,10 @@ namespace TireLine.PlcSimulator.OpcUa;
 internal sealed class PressNodeManager(
     IServerInternal server,
     ApplicationConfiguration configuration,
-    int pressCount)
+    CuringWorkshop workshop)
     : FluentNodeManagerBase(server, configuration, NamespaceUri)
 {
     public const string NamespaceUri = "urn:tireline:curing";
-
-    private readonly List<PressNode> _presses = [];
 
     protected override ValueTask ConfigureAsync(
         INodeManagerBuilder builder,
@@ -22,11 +20,11 @@ internal sealed class PressNodeManager(
     {
         NodeId workshopId = builder.AddFolder("CuringWorkshop").Node.NodeId;
 
-        for (int number = 1; number <= pressCount; number++)
+        foreach (Press press in workshop.Presses)
         {
-            var press = new PressNode(builder, workshopId, $"Press{number:D2}");
-            press.Publish(PressSnapshot.Initial);
-            _presses.Add(press);
+            var node = new PressNode(builder, workshopId, press.Name);
+            node.Publish(press.Snapshot);
+            press.Updated += node.Publish;
         }
 
         return ValueTask.CompletedTask;
